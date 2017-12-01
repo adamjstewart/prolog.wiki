@@ -42,14 +42,14 @@ can be modeled as:
 ```ocaml
 RuleExp(
 	CompoundTermExp(
-		AtomExp "parent_child",
+		ConstExp (AtomConst "parent_child"),
 		ListExp(
 			VarExp "X",
 			VarExp "Y"
 		)
 	),
 	CompoundTermExp(
-		AtomExp "father_child",
+		ConstExp (AtomConst "father_child"),
 		ListExp(
 			VarExp "X",
 			VarExp "y"
@@ -69,10 +69,10 @@ can be modeled as:
 ```ocaml
 FactExp(
 	CompoundTermExp(
-		AtomExp "mother_child",
+		ConstExp (AtomConst "mother_child"),
 		ListExp(
-			AtomExp "trude",
-			AtomExp "sally"
+			ConstExp (AtomConst "trude"),
+			ConstExp (AtomConst "sally")
 		)
 	)
 )
@@ -89,7 +89,7 @@ would be modeled as:
 ```ocaml
 RuleExp(
 	CompoundTermExp(
-		AtomExp "sibling",
+		ConstExp (AtomConst "sibling"),
 		ListExp(
 			VarExp "X",
 			VarExp "Y"
@@ -97,14 +97,14 @@ RuleExp(
 	),
 	ListExp(
 		CompoundTermExp(
-			AtomExp "parent_child",
+			ConstExp (AtomConst "parent_child"),
 			ListExp(
 				VarExp "Z",
 				VarExp "X"
 			)
 		),
 		CompoundTermExp(
-			AtomExp "parent_child",
+			ConstExp (AtomConst "parent_child"),
 			ListExp(
 				VarExp "Z",
 				VarExp "Y"
