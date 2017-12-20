@@ -23,11 +23,11 @@ There are 3 types of declarations:
 
 | Declaration | Pseudo-code     |
 | ----------- | --------------- |
-| RuleClause  | `Head :- Body.` |
-| FactClause  | `Head.`         |
+| Rules       | `Head :- Body.` |
+| Facts       | `Head.`         |
 | Query       | `?- Head.`      |
 
-The fact `Head.` is equivalent to the rule `Head :- true.`
+The fact `Head.` is syntactic sugar for the rule `Head :- true.`
 
 ## Expressions
 
@@ -40,21 +40,21 @@ parent_child(X, Y) :- father_child(X, Y).
 can be modeled as:
 
 ```ocaml
-RuleClause(
-	CompoundTermExp(
-		ConstExp (AtomConst "parent_child"),
-		ListExp(
-			VarExp "X",
-			VarExp "Y"
-		)
-	),
-	CompoundTermExp(
-		ConstExp (AtomConst "father_child"),
-		ListExp(
-			VarExp "X",
-			VarExp "y"
-		)
-	)
+Clause (
+    TermExp (
+        "parent_child",
+	[
+            VarExp "X",
+            VarExp "Y"
+        ]
+    ),
+    TermExp (
+        "father_child",
+        [
+            VarExp "X",
+            VarExp "Y"
+        ]
+    )
 )
 ```
 
@@ -67,14 +67,15 @@ mother_child(trude, sally).
 can be modeled as:
 
 ```ocaml
-FactClause(
-	CompoundTermExp(
-		ConstExp (AtomConst "mother_child"),
-		ListExp(
-			ConstExp (AtomConst "trude"),
-			ConstExp (AtomConst "sally")
-		)
-	)
+Clause (
+    TermExp (
+        "mother_child",
+        [
+            TermExp ("trude", []),
+            TermExp ("sally", [])
+        ]
+    ),
+    ConstExp (BoolConst true)
 )
 ```
 
@@ -87,29 +88,29 @@ sibling(X, Y) :- parent_child(Z, X), parent_child(Z, Y).
 would be modeled as:
 
 ```ocaml
-RuleClause(
-	CompoundTermExp(
-		ConstExp (AtomConst "sibling"),
-		ListExp(
-			VarExp "X",
-			VarExp "Y"
-		)
-	),
-	ListExp(
-		CompoundTermExp(
-			ConstExp (AtomConst "parent_child"),
-			ListExp(
-				VarExp "Z",
-				VarExp "X"
-			)
-		),
-		CompoundTermExp(
-			ConstExp (AtomConst "parent_child"),
-			ListExp(
-				VarExp "Z",
-				VarExp "Y"
-			)
-		)
-	)
+Clause(
+    TermExp (
+        "sibling",
+        [
+            VarExp "X",
+            VarExp "Y"
+        ]
+    ),
+    ConjunctionExp (
+        TermExp (
+            "parent_child",
+            [
+                VarExp "Z",
+                VarExp "X"
+            ]
+        ),
+        TermExp (
+            "parent_child",
+            [
+                VarExp "Z",
+                VarExp "Y"
+            ]
+        )
+    )
 )
 ```
