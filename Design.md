@@ -40,7 +40,7 @@ parent_child(X, Y) :- father_child(X, Y).
 can be modeled as:
 
 ```ocaml
-RuleExp(
+RuleClause(
 	CompoundTermExp(
 		ConstExp (AtomConst "parent_child"),
 		ListExp(
@@ -67,7 +67,7 @@ mother_child(trude, sally).
 can be modeled as:
 
 ```ocaml
-FactExp(
+FactClause(
 	CompoundTermExp(
 		ConstExp (AtomConst "mother_child"),
 		ListExp(
@@ -87,7 +87,7 @@ sibling(X, Y) :- parent_child(Z, X), parent_child(Z, Y).
 would be modeled as:
 
 ```ocaml
-RuleExp(
+RuleClause(
 	CompoundTermExp(
 		ConstExp (AtomConst "sibling"),
 		ListExp(
