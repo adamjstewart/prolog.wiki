@@ -21,11 +21,11 @@ parent_child(X, Y) :- mother_child(X, Y).
 
 There are 3 types of clauses:
 
-| Clause  | Pseudo-code     |
-| ------- | --------------- |
-| Rules   | `Head :- Body.` |
-| Facts   | `Head.`         |
-| Queries | `?- Head.`      |
+| Clause      | Pseudo-code     |
+| ----------- | --------------- |
+| RuleClause  | `Head :- Body.` |
+| FactClause  | `Head.`         |
+| QueryClause | `?- Head.`      |
 
 The fact `Head.` is equivalent to the rule `Head :- true.`
 
