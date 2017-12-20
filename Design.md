@@ -17,15 +17,15 @@ parent_child(X, Y) :- mother_child(X, Y).
 ?- sibling(sally, erica).
 ```
 
-## Clauses
+## Declarations
 
-There are 3 types of clauses:
+There are 3 types of declarations:
 
-| Clause      | Pseudo-code     |
+| Declaration | Pseudo-code     |
 | ----------- | --------------- |
 | RuleClause  | `Head :- Body.` |
 | FactClause  | `Head.`         |
-| QueryClause | `?- Head.`      |
+| Query       | `?- Head.`      |
 
 The fact `Head.` is equivalent to the rule `Head :- true.`
 
